@@ -19,8 +19,8 @@ export default function App() {
       const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.category.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchPrice = p.price > priceRange.min && p.price < priceRange.max;
-      const matchCategory = category === 'All' || p.category === category;
+      const matchPrice = p.price >= priceRange.min && p.price <= priceRange.max;   // make price filter inclusive
+      const matchCategory = category === 'All' || p.category.toLowerCase() === category.toLowerCase();
       return matchSearch && matchPrice && matchCategory;
     });
 
@@ -32,7 +32,7 @@ export default function App() {
       default: break;
     }
     return list;
-  }, [searchQuery, priceRange, sortBy]);
+  }, [searchQuery, priceRange, sortBy, category]);
 
   function addToCart(product) {
     setCartItems(prev => {
@@ -44,7 +44,7 @@ export default function App() {
   }
 
   function removeFromCart(id) {
-    setCartItems(prev => prev.filter(i => i.id === id));
+    setCartItems(prev => prev.filter(i => i.id !== id));    // earlier it was keeping i.id === id -> which would only keep the one we selected.
   }
 
   function updateQty(id, qty) {
@@ -52,8 +52,8 @@ export default function App() {
     setCartItems(prev => prev.map(i => i.id === id ? { ...i, qty } : i));
   }
 
-  const cartCount = cartItems.reduce((sum, i) => sum + i.count, 0);
-  const cartItemIds = new Set(cartItems.map(i => i.productId));
+  const cartCount = cartItems.reduce((sum, i) => sum + i.qty, 0);  // there does not exists anything like count, but qty exists.
+  const cartItemIds = new Set(cartItems.map(i => i.id));
 
   return (
     <div className="app">

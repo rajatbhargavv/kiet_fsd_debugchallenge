@@ -2,7 +2,7 @@ import React from 'react';
 
 const PRICE_RANGES = [
   { label: 'All Prices', min: 0, max: Infinity },
-  { label: 'Under ₹500', min: 0, max: 500 },
+  { label: 'Under ₹500', min: 0, max: 499 },
   { label: '₹500 – ₹1,000', min: 500, max: 1000 },
   { label: '₹1,000 – ₹2,000', min: 1000, max: 2000 },
   { label: '₹2,000 – ₹4,000', min: 2000, max: 4000 },
@@ -56,8 +56,8 @@ export default function Filters({ priceRange, onPriceChange, category, onCategor
         <h3 className="filter-label">Sort By</h3>
         <select className="sort-select" value={sortBy} onChange={e => onSortChange(e.target.value)}>
           <option value="default">Default</option>
-          <option value="price-desc">Price: Low to High</option>
-          <option value="price-asc">Price: High to Low</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
           <option value="rating">Highest Rated</option>
           <option value="name">Name: A–Z</option>
         </select>
